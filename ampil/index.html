@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ampil - Aapki Apni Dukaan, Aapka Apna Bazaar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #2ECC71;
+            --bg: #F8F9FA;
+            --text-primary: #1A1A2E;
+            --text-secondary: #6C757D;
+            --white: #FFFFFF;
+            --danger: #E74C3C;
+            --gold: #FFD700;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-hover: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', 'Noto Sans Devanagari', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            background: var(--secondary);
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ceo-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .ceo-badge i {
+            color: var(--gold);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .header-actions a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .header-main {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #FF8F65);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 2px solid #E9ECEF;
+            border-radius: 24px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: var(--bg);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .header-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .header-icon:hover {
+            background: var(--bg);
+        }
+
+        .header-icon i {
+            color: var(--text-primary);
+            font-size: 18px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: var(--danger);
+            color: var(--white);
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 120px;
+            padding: 16px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--secondary) 0%, #006BB3 100%);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            color: var(--white);
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .hero-content p {
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .ceo-message {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255,255,255,0.15);
+            padding: 16px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .ceo-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .ceo-info h3 {
+            color: var(--white);
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .ceo-info p {
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        /* Mode Toggle */
+        .mode-toggle-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .mode-toggle {
+            display: flex;
+            background: var(--white);
+            border-radius: 30px;
+            padding: 4px;
+            box-shadow: var(--shadow);
+        }
+
+        .mode-btn {
+            padding: 12px 32px;
+            border: none;
+            background: transparent;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 26px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .mode-btn:not(.active):hover {
+            background: var(--bg);
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 8px 0;
+            margin-bottom: 24px;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-chip {
+            padding: 8px 20px;
+            background: var(--white);
+            border: 2px solid #E9ECEF;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .category-chip:hover, .category-chip.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Section Title */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .see-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Subscription Plans Section */
+        .subscription-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subscription-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,107,53,0.2) 0%, transparent 70%);
+        }
+
+        .subscription-title {
+            color: var(--white);
+            font-size: 24px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subscription-subtitle {
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .plan-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .plan-card.popular {
+            border: 3px solid var(--primary);
+        }
+
+        .plan-card.popular::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 12px;
+            right: -30px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 4px 30px;
+            font-size: 11px;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .plan-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .plan-card.bronze .plan-icon {
+            background: linear-gradient(135deg, #CD7F32, #8B4513);
+            color: var(--white);
+        }
+
+        .plan-card.silver .plan-icon {
+            background: linear-gradient(135deg, #C0C0C0, #808080);
+            color: var(--white);
+        }
+
+        .plan-card.gold .plan-icon {
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            color: var(--white);
+        }
+
+        .plan-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .plan-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .plan-price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .plan-period {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .plan-features {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+
+        .plan-features li {
+            list-style: none;
+            padding: 8px 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-features li i {
+            color: var(--accent);
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .plan-card.bronze .plan-btn {
+            background: #CD7F32;
+            color: var(--white);
+            border: none;
+        }
+
+        .plan-card.silver .plan-btn {
+            background: var(--white);
+            color: #808080;
+            border: 2px solid #808080;
+        }
+
+        .plan-card.gold .plan-btn {
+            background: linear-gradient(135deg, var(--primary), #FF8F65);
+            color: var(--white);
+            border: none;
+        }
+
+        /* Store Cards */
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .store-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .store-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .store-banner {
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 12px;
+        }
+
+        .store-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            position: absolute;
+            bottom: -30px;
+            left: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .store-verified {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .store-pro {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            color: var(--text-primary);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .store-info {
+            padding: 40px 16px 16px;
+        }
+
+        .store-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .store-location {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .store-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .store-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-image {
+            position: relative;
+            aspect-ratio: 1;
+            background: #F0F0F0;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .product-badge.new {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .product-badge.used {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .product-badge.pro {
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            color: var(--text-primary);
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .product-action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .product-action-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .product-price .old-price {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .product-seller {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .seller-verified {
+            color: var(--accent);
+        }
+
+        .seller-pro {
+            color: var(--gold);
+        }
+
+        /* Quick Sell Section */
+        .quick-sell-section {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .quick-sell-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .quick-sell-btn {
+            background: linear-gradient(135deg, var(--primary), #FF8F65);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .quick-sell-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Bottom Navigation (Mobile) */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            padding: 8px 16px;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .bottom-nav {
+                display: flex;
+                justify-content: space-around;
+            }
+            
+            .main-content {
+                margin-top: 100px;
+                margin-bottom: 70px;
+            }
+            
+            .header-icons {
+                display: none;
+            }
+            
+            .search-bar {
+                max-width: none;
+            }
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-secondary);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .modal-large {
+            max-width: 600px;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #E9ECEF;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        /* Auth Modal */
+        .auth-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 2px solid #E9ECEF;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .auth-option:hover {
+            border-color: var(--primary);
+        }
+
+        .auth-option i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .auth-option span {
+            font-weight: 500;
+        }
+
+        .phone-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .country-code {
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .phone-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #E9ECEF;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .otp-inputs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .otp-input {
+            width: 45px;
+            height: 55px;
+            text-align: center;
+            font-size: 20px;
+            border: 2px solid #E9ECEF;
+            border-radius: 8px;
+        }
+
+        .otp-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #E55A2B;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Quick Sell Form */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E9ECEF;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E9ECEF;
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--white);
+            cursor: pointer;
+        }
+
+        .image-upload {
+            border: 2px dashed #E9ECEF;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .image-upload:hover {
+            border-color: var(--primary);
+            background: rgba(255,107,53,0.05);
+        }
+
+        .image-upload i {
+            font-size: 40px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .image-upload p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            max-width: 100%;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #E9ECEF;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border-bottom: 1px solid #E9ECEF;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: var(--bg);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            border: 1px solid #E9ECEF;
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #E9ECEF;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .cart-total span:last-child {
+            color: var(--primary);
+        }
+
+        /* Subscription Required Alert */
+        .subscription-alert {
+            background: linear-gradient(135deg, #FFF3CD, #FFE69C);
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .subscription-alert i {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .subscription-alert h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .subscription-alert p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: var(--white);
+            padding: 40px 16px;
+            margin-top: 48px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+        }
+
+        .footer-section h4 {
+            font-size: 16px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .footer-section a {
+            display: block;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 32px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-fade {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .animate-slide {
+            animation: slideUp 0.5s ease;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 640px) {
+            .hero-section {
+                padding: 20px;
+            }
+            
+            .hero-content h1 {
+                font-size: 22px;
+            }
+            
+            .ceo-message {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+            
+            .modal {
+                margin: 16px;
+            }
+
+            .subscription-section {
+                padding: 20px;
+            }
+
+            .subscription-title {
+                font-size: 20px;
+            }
+
+            .plan-price {
+                font-size: 28px;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text-primary);
+            color: var(--white);
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-hover);
+            z-index: 3000;
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            background: var(--accent);
+        }
+
+        .toast.warning {
+            background: var(--gold);
+            color: var(--text-primary);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 48px 16px;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Pro Badge in Header */
+        .pro-badge-header {
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            color: var(--text-primary);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="ceo-badge">
+                <i class="fas fa-crown"></i>
+                <span>CEO Mr. Dip Presents</span>
+            </div>
+            <div class="header-actions">
+                <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                <a href="#"><i class="fas fa-language"></i> EN</a>
+            </div>
+        </div>
+        <div class="header-main">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                Ampil
+            </a>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for products, stores, categories..." id="searchInput">
+            </div>
+            <div class="header-icons">
+                <div class="header-icon" onclick="openAuthModal()">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="header-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section animate-fade">
+            <div class="hero-content">
+                <h1>Welcome to Ampil</h1>
+                <p>Aapki Apni Dukaan, Aapka Apna Bazaar</p>
+                <div class="ceo-message">
+                    <div class="ceo-avatar">D</div>
+                    <div class="ceo-info">
+                        <h3>Mr. Dip <span class="verified-badge"><i class="fas fa-check"></i> Verified</span></h3>
+                        <p>"Every Indian is a businessman. Ampil gives you the platform to reach 1.4 billion people."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mode Toggle -->
+        <div class="mode-toggle-container">
+            <div class="mode-toggle">
+                <button class="mode-btn active" id="bazaarBtn" onclick="switchMode('bazaar')">
+                    <i class="fas fa-store-alt"></i>
+                    Bazaar
+                </button>
+                <button class="mode-btn" id="mallBtn" onclick="switchMode('mall')">
+                    <i class="fas fa-shopping-mall"></i>
+                    Mall
+                </button>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories">
+            <div class="category-chip active" onclick="filterCategory('all')">All</div>
+            <div class="category-chip" onclick="filterCategory('electronics')">Electronics</div>
+            <div class="category-chip" onclick="filterCategory('fashion')">Fashion</div>
+            <div class="category-chip" onclick="filterCategory('home')">Home & Living</div>
+            <div class="category-chip" onclick="filterCategory('vehicles')">Vehicles</div>
+            <div class="category-chip" onclick="filterCategory('phones')">Mobiles</div>
+            <div class="category-chip" onclick="filterCategory('jobs')">Jobs</div>
+            <div class="category-chip" onclick="filterCategory('services')">Services</div>
+            <div class="category-chip" onclick="filterCategory('pets')">Pets</div>
+        </div>
+
+        <!-- Subscription Plans Section -->
+        <section class="subscription-section">
+            <h2 class="subscription-title">🚀 Become a Pro Seller</h2>
+            <p class="subscription-subtitle">Unlock unlimited selling with Ampil Pro Subscription</p>
+            <div class="plans-grid">
+                <div class="plan-card bronze" onclick="selectPlan('bronze')">
+                    <div class="plan-icon"><i class="fas fa-medal"></i></div>
+                    <div class="plan-name">Bronze</div>
+                    <div class="plan-price">₹199<span>/mo</span></div>
+                    <div class="plan-period">Billed monthly</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> List up to 10 products</li>
+                        <li><i class="fas fa-check"></i> Basic analytics</li>
+                        <li><i class="fas fa-check"></i> Email support</li>
+                        <li><i class="fas fa-times" style="color: #ccc;"></i> No verified badge</li>
+                    </ul>
+                    <button class="plan-btn">Select Plan</button>
+                </div>
+                <div class="plan-card silver popular" onclick="selectPlan('silver')">
+                    <div class="plan-icon"><i class="fas fa-award"></i></div>
+                    <div class="plan-name">Silver</div>
+                    <div class="plan-price">₹499<span>/mo</span></div>
+                    <div class="plan-period">Billed monthly</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> List up to 50 products</li>
+                        <li><i class="fas fa-check"></i> Advanced analytics</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Verified badge</li>
+                    </ul>
+                    <button class="plan-btn">Select Plan</button>
+                </div>
+                <div class="plan-card gold" onclick="selectPlan('gold')">
+                    <div class="plan-icon"><i class="fas fa-crown"></i></div>
+                    <div class="plan-name">Gold</div>
+                    <div class="plan-price">₹999<span>/mo</span></div>
+                    <div class="plan-period">Billed monthly</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Unlimited products</li>
+                        <li><i class="fas fa-check"></i> Premium analytics</li>
+                        <li><i class="fas fa-check"></i> 24/7 dedicated support</li>
+                        <li><i class="fas fa-check"></i> Gold verified badge</li>
+                        <li><i class="fas fa-check"></i> Featured listings</li>
+                    </ul>
+                    <button class="plan-btn">Select Plan</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verified Stores Section -->
+        <section class="stores-section">
+            <div class="section-header">
+                <h2 class="section-title">Pro Digital Dukaans</h2>
+                <a href="#" class="see-all">See All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="stores-grid" id="storesGrid">
+                <!-- Stores will be rendered here -->
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section">
+            <div class="section-header">
+                <h2 class="section-title" id="productsTitle">Featured Products</h2>
+                <a href="#" class="see-all">See All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be rendered here -->
+            </div>
+        </section>
+
+        <!-- Quick Sell Section -->
+        <section class="quick-sell-section">
+            <div class="quick-sell-header">
+                <h2>Start Selling on Ampil</h2>
+                <button class="quick-sell-btn" onclick="openSellModal()">
+                    <i class="fas fa-crown"></i>
+                    Buy Pro & Sell
+                </button>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 14px;">
+                Purchase a Pro subscription to start selling in the Mall. Reach millions of buyers across India!
+            </p>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" onclick="document.getElementById('searchInput').focus()">
+            <i class="fas fa-search"></i>
+            <span>Search</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openSellModal()">
+            <i class="fas fa-crown"></i>
+            <span>Sell Pro</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-box"></i>
+            <span>Orders</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openAuthModal()">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Welcome to Ampil</h3>
+                <button class="modal-close" onclick="closeModal('authModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-option" onclick="showPhoneInput()">
+                    <i class="fas fa-phone"></i>
+                    <span>Continue with Phone</span>
+                </div>
+                <div class="auth-option">
+                    <i class="fab fa-google"></i>
+                    <span>Continue with Google</span>
+                </div>
+                <div class="auth-option">
+                    <i class="fab fa-apple"></i>
+                    <span>Continue with Apple</span>
+                </div>
+                
+                <div id="phoneInputSection" style="display: none; margin-top: 20px;">
+                    <div class="phone-input-group">
+                        <span class="country-code">+91</span>
+                        <input type="tel" class="phone-input" placeholder="Enter phone number" id="phoneNumber">
+                    </div>
+                    <button class="btn-primary" onclick="sendOTP()">Send OTP</button>
+                </div>
+                
+                <div id="otpSection" style="display: none; margin-top: 20px;">
+                    <p style="text-align: center; margin-bottom: 16px; color: var(--text-secondary);">
+                        Enter the 6-digit code sent to your phone
+                    </p>
+                    <div class="otp-inputs">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 1)">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 2)">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 3)">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 4)">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 5)">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 6)">
+                    </div>
+                    <button class="btn-primary" onclick="verifyOTP()">Verify & Continue</button>
+                    <button class="btn-secondary" onclick="showPhoneInput()">Change Number</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pro Subscription Modal -->
+    <div class="modal-overlay" id="proModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">🚀 Get Ampil Pro</h3>
+                <button class="modal-close" onclick="closeModal('proModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="subscription-alert">
+                    <i class="fas fa-crown"></i>
+                    <h3>Start Selling Today!</h3>
+                    <p>Purchase Pro to unlock unlimited selling in the Ampil Mall</p>
+                </div>
+                
+                <div class="plans-grid" style="margin-bottom: 20px;">
+                    <div class="plan-card bronze" onclick="selectPlan('bronze')">
+                        <div class="plan-icon"><i class="fas fa-medal"></i></div>
+                        <div class="plan-name">Bronze</div>
+                        <div class="plan-price">₹199<span>/mo</span></div>
+                        <button class="plan-btn">Select</button>
+                    </div>
+                    <div class="plan-card silver" onclick="selectPlan('silver')">
+                        <div class="plan-icon"><i class="fas fa-award"></i></div>
+                        <div class="plan-name">Silver</div>
+                        <div class="plan-price">₹499<span>/mo</span></div>
+                        <button class="plan-btn">Select</button>
+                    </div>
+                    <div class="plan-card gold" onclick="selectPlan('gold')">
+                        <div class="plan-icon"><i class="fas fa-crown"></i></div>
+                        <div class="plan-name">Gold</div>
+                        <div class="plan-price">₹999<span>/mo</span></div>
+                        <button class="plan-btn">Select</button>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="closeModal('proModal'); openQuickSellModal();">
+                    Already Pro? Sell Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Sell Modal (Only for Pro users) -->
+    <div class="modal-overlay" id="quickSellModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Sell Your Product</h3>
+                <button class="modal-close" onclick="closeModal('quickSellModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Show subscription required for Mall mode -->
+                <div class="subscription-alert" id="sellAlert">
+                    <i class="fas fa-lock"></i>
+                    <h3>Pro Subscription Required</h3>
+                    <p>You need an active Pro subscription to sell in the Mall. Purchase now!</p>
+                    <button class="btn-primary" onclick="closeModal('quickSellModal'); openProModal();">
+                        <i class="fas fa-crown"></i> Buy Pro Now
+                    </button>
+                </div>
+
+                <div id="sellForm" style="display: none;">
+                    <div class="image-upload" onclick="document.getElementById('productImages').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Tap to upload photos</p>
+                        <input type="file" id="productImages" multiple accept="image/*" style="display: none;">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Product Title *</label>
+                        <input type="text" class="form-input" placeholder="What are you selling?">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description *</label>
+                        <textarea class="form-input" rows="3" placeholder="Describe your product..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Price (₹) *</label>
+                        <input type="number" class="form-input" placeholder="Enter price">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category *</label>
+                        <select class="form-select">
+                            <option>Select Category</option>
+                            <option>Electronics</option>
+                            <option>Fashion</option>
+                            <option>Home & Living</option>
+                            <option>Vehicles</option>
+                            <option>Mobiles</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location *</label>
+                        <input type="text" class="form-input" placeholder="Enter your location">
+                    </div>
+                    <button class="btn-primary" onclick="submitListing()">Post Product</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Complete Payment</h3>
+                <button class="modal-close" onclick="closeModal('paymentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="paymentSummary" style="text-align: center; margin-bottom: 20px;">
+                    <!-- Payment summary will be shown here -->
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Payment Method</label>
+                    <select class="form-select" id="paymentMethod">
+                        <option value="upi">UPI</option>
+                        <option value="card">Debit/Credit Card</option>
+                        <option value="netbanking">Net Banking</option>
+                        <option value="cod">Cash on Delivery</option>
+                    </select>
+                </div>
+
+                <button class="btn-primary" onclick="processPayment()">
+                    <i class="fas fa-lock"></i> Pay Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>My Cart</h3>
+            <button class="modal-close" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be rendered here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn-primary" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        Item added to cart!
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+<div class="footer-section">
+                <h4>About Ampil</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="footer-section">
+                <h4>For Sellers</h4>
+                <a href="#" onclick="openProModal()">Sell on Ampil</a>
+                <a href="#">Pro Subscription</a>
+                <a href="#">Seller Hub</a>
+                <a href="#">Pricing</a>
+            </div>
+            <div class="footer-section">
+                <h4>For Buyers</h4>
+                <a href="#">Track Order</a>
+                <a href="#">Return Policy</a>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Grievance Officer</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ampil. All rights reserved. | CEO: Mr. Dip</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data
+        const subscriptionPlans = {
+            bronze: { name: 'Bronze', price: 199, products: 10, features: ['10 products', 'Basic analytics', 'Email support'] },
+            silver: { name: 'Silver', price: 499, products: 50, features: ['50 products', 'Advanced analytics', 'Priority support', 'Verified badge'] },
+            gold: { name: 'Gold', price: 999, products: -1, features: ['Unlimited products', 'Premium analytics', '24/7 support', 'Gold badge', 'Featured listings'] }
+        };
+
+        let currentUser = {
+            isLoggedIn: false,
+            hasPro: false,
+            proPlan: null
+        };
+
+        const stores = [
+            {
+                id: 1,
+                name: "Dip Electronics",
+                location: "Delhi, NCR",
+                products: 245,
+                rating: 4.8,
+                verified: true,
+                pro: true,
+                proPlan: 'gold',
+                color: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+            },
+            {
+                id: 2,
+                name: "Fashion Hub",
+                location: "Mumbai, Maharashtra",
+                products: 189,
+                rating: 4.6,
+                verified: true,
+                pro: true,
+                proPlan: 'silver',
+                color: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+            },
+            {
+                id: 3,
+                name: "Home Needs Store",
+                location: "Bangalore, Karnataka",
+                products: 312,
+                rating: 4.9,
+                verified: true,
+                pro: true,
+                proPlan: 'gold',
+                color: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+            },
+            {
+                id: 4,
+                name: "Mobile World",
+                location: "Chennai, Tamil Nadu",
+                products: 156,
+                rating: 4.7,
+                verified: true,
+                pro: true,
+                proPlan: 'gold',
+                color: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+            }
+        ];
+
+        const products = [
+            {
+                id: 1,
+                title: "iPhone 14 Pro Max - 256GB",
+                price: 89999,
+                oldPrice: 129999,
+                image: "https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?w=400",
+                seller: "Mobile World",
+                verified: true,
+                pro: true,
+                location: "Chennai",
+                type: "mall",
+                badge: "pro"
+            },
+            {
+                id: 2,
+                title: "Samsung LED Smart TV 55 inch",
+                price: 32999,
+                oldPrice: 55000,
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400",
+                seller: "Dip Electronics",
+                verified: true,
+                pro: true,
+                location: "Delhi",
+                type: "mall",
+                badge: "pro"
+            },
+            {
+                id: 3,
+                title: "Used Honda Activa - 2022",
+                price: 45000,
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400",
+                seller: "Auto Deal",
+                verified: false,
+                pro: false,
+                location: "Mumbai",
+                type: "bazaar",
+                badge: "used"
+            },
+            {
+                id: 4,
+                title: "Men's Nike Running Shoes",
+                price: 2499,
+                oldPrice: 5999,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",
+                seller: "Fashion Hub",
+                verified: true,
+                pro: true,
+                location: "Mumbai",
+                type: "mall",
+                badge: "pro"
+            },
+            {
+                id: 5,
+                title: "Wooden Sofa Set - 3 Seater",
+                price: 15999,
+                oldPrice: 28000,
+                image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400",
+                seller: "Home Needs Store",
+                verified: true,
+                pro: true,
+                location: "Bangalore",
+                type: "mall",
+                badge: "pro"
+            },
+            {
+                id: 6,
+                title: "MacBook Air M2 - 2023",
+                price: 84999,
+                oldPrice: 119000,
+                image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=400",
+                seller: "Dip Electronics",
+                verified: true,
+                pro: true,
+                location: "Delhi",
+                type: "mall",
+                badge: "pro"
+            },
+            {
+                id: 7,
+                title: "Sony PlayStation 5 + 2 Games",
+                price: 42000,
+                image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400",
+                seller: "Gaming Zone",
+                verified: true,
+                pro: true,
+                location: "Hyderabad",
+                type: "mall",
+                badge: "pro"
+            },
+            {
+                id: 8,
+                title: "Canon DSLR Camera EOS 90D",
+                price: 78999,
+                oldPrice: 95000,
+                image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400",
+                seller: "Photo World",
+                verified: true,
+                pro: true,
+                location: "Pune",
+                type: "mall",
+                badge: "pro"
+            }
+        ];
+
+        let cart = [];
+        let currentMode = 'bazaar';
+        let selectedCategory = 'all';
+        let selectedPlan = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStores();
+            renderProducts();
+        });
+
+        // Render Stores
+        function renderStores() {
+            const grid = document.getElementById('storesGrid');
+            grid.innerHTML = stores.map((store, index) => `
+                <div class="store-card animate-slide" style="animation-delay: ${index * 0.1}s">
+                    <div class="store-banner" style="background: ${store.color}">
+                        <div class="store-logo">${store.name.charAt(0)}</div>
+                        ${store.pro ? `<div class="store-pro"><i class="fas fa-crown"></i> ${store.proPlan.toUpperCase()}</div>` : (store.verified ? '<div class="store-verified"><i class="fas fa-check-circle"></i> Verified</div>' : '')}
+                    </div>
+                    <div class="store-info">
+                        <div class="store-name">
+                            ${store.name}
+                            ${store.pro ? '<i class="fas fa-crown" style="color: var(--gold); font-size: 12px;"></i>' : ''}
+                        </div>
+                        <div class="store-location"><i class="fas fa-map-marker-alt"></i> ${store.location}</div>
+                        <div class="store-stats">
+                            <span><i class="fas fa-box"></i> ${store.products} Products</span>
+                            <span><i class="fas fa-star" style="color: #FFD700;"></i> ${store.rating}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            let filteredProducts = products.filter(p => p.type === currentMode);
+            
+            if (selectedCategory !== 'all') {
+                // In real app, filter by category
+            }
+
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+<i class="fas fa-box-open"></i>
+                        <h3>No products found</h3>
+                        <p>Be the first to list in this category!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filteredProducts.map((product, index) => `
+                <div class="product-card animate-slide" style="animation-delay: ${index * 0.05}s" onclick="showProductDetail(${product.id})">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.title}" loading="lazy">
+                        <span class="product-badge ${product.badge}">${product.badge === 'pro' ? 'PRO' : (product.badge === 'new' ? 'New' : 'Used')}</span>
+                        <div class="product-actions">
+                            <button class="product-action-btn" onclick="event.stopPropagation(); addToCart(${product.id})">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                            <button class="product-action-btn" onclick="event.stopPropagation();">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${product.title}</div>
+                        <div class="product-price">
+                            ₹${product.price.toLocaleString()}
+                            ${product.oldPrice ? `<span class="old-price">₹${product.oldPrice.toLocaleString()}</span>` : ''}
+                        </div>
+                        <div class="product-meta">
+                            <span class="product-seller">
+                                ${product.seller}
+                                ${product.pro ? '<i class="fas fa-crown seller-pro"></i>' : (product.verified ? '<i class="fas fa-check-circle seller-verified"></i>' : '')}
+                            </span>
+                            <span><i class="fas fa-map-marker-alt"></i> ${product.location}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Switch Mode
+        function switchMode(mode) {
+            currentMode = mode;
+            document.getElementById('bazaarBtn').classList.toggle('active', mode === 'bazaar');
+            document.getElementById('mallBtn').classList.toggle('active', mode === 'mall');
+            
+            const title = mode === 'bazaar' ? 'Browse Used Items' : 'Shop from Verified Stores';
+            document.getElementById('productsTitle').textContent = title;
+            
+            renderProducts();
+        }
+
+        // Filter Category
+        function filterCategory(category) {
+            selectedCategory = category;
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.classList.toggle('active', chip.textContent.toLowerCase().includes(category) || (category === 'all' && chip.textContent === 'All'));
+            });
+            renderProducts();
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                const existingItem = cart.find(item => item.id === productId);
+                if (existingItem) {
+                    existingItem.qty++;
+                } else {
+                    cart.push({ ...product, qty: 1 });
+                }
+                updateCartUI();
+                showToast('Item added to cart!', 'success');
+            }
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            const cartItems = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Start shopping!</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.title}" class="cart-item-image">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">₹${item.price.toLocaleString()}</div>
+                            <div class="cart-item-qty">
+                                <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('cartTotal').textContent = `₹${total.toLocaleString()}`;
+        }
+
+        // Update Quantity
+        function updateQty(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.qty += change;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== productId);
+                }
+                updateCartUI();
+            }
+        }
+
+        // Toggle Cart
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            showToast('Proceeding to checkout...');
+        }
+
+        // Show Product Detail
+        function showProductDetail(productId) {
+            showToast('Product details coming soon!');
+        }
+
+        // Auth Modal
+        function openAuthModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function showPhoneInput() {
+            document.getElementById('phoneInputSection').style.display = 'block';
+            document.getElementById('otpSection').style.display = 'none';
+        }
+
+        function sendOTP() {
+            const phone = document.getElementById('phoneNumber').value;
+            if (phone.length === 10) {
+                document.getElementById('phoneInputSection').style.display = 'none';
+                document.getElementById('otpSection').style.display = 'block';
+                showToast('OTP sent to +91 ' + phone);
+            } else {
+                showToast('Please enter a valid 10-digit phone number');
+            }
+        }
+
+        function verifyOTP() {
+            currentUser.isLoggedIn = true;
+            closeModal('authModal');
+            showToast('Successfully logged in!', 'success');
+        }
+
+        function moveToNext(input, index) {
+            if (input.value.length === 1) {
+                const inputs = document.querySelectorAll('.otp-input');
+                if (index < 6) {
+                    inputs[index].focus();
+                }
+            }
+        }
+
+        // Pro Subscription Functions
+        function openProModal() {
+            document.getElementById('proModal').classList.add('active');
+        }
+
+        function selectPlan(plan) {
+            selectedPlan = plan;
+            const planData = subscriptionPlans[plan];
+            
+            document.getElementById('paymentSummary').innerHTML = `
+                <div style="background: var(--bg); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 8px;">${planData.name} Plan</h3>
+                    <div style="font-size: 32px; font-weight: 700; color: var(--primary);">₹${planData.price}<span style="font-size: 14px; font-weight: 400;">/month</span></div>
+                    <ul style="text-align: left; margin-top: 16px; padding-left: 20px;">
+                        ${planData.features.map(f => `<li style="margin-bottom: 8px;"><i class="fas fa-check" style="color: var(--accent);"></i> ${f}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            closeModal('proModal');
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        function processPayment() {
+            const method = document.getElementById('paymentMethod').value;
+            const planData = subscriptionPlans[selectedPlan];
+            
+            // Simulate payment processing
+            showToast('Processing payment...', 'warning');
+            
+            setTimeout(() => {
+                currentUser.hasPro = true;
+                currentUser.proPlan = selectedPlan;
+                
+                closeModal('paymentModal');
+                showToast(`🎉 Welcome to ${planData.name}! You can now sell on Ampil!`, 'success');
+                
+                // Update UI to show user is now Pro
+                updateUIForProUser();
+            }, 2000);
+        }
+
+        function updateUIForProUser() {
+            // Show sell form if user has pro
+            if (currentUser.hasPro) {
+                document.getElementById('sellAlert').style.display = 'none';
+                document.getElementById('sellForm').style.display = 'block';
+            }
+        }
+
+        // Quick Sell Modal
+        function openSellModal() {
+            if (!currentUser.isLoggedIn) {
+                openAuthModal();
+                showToast('Please login first');
+                return;
+            }
+            
+            if (!currentUser.hasPro) {
+                openProModal();
+                return;
+            }
+            
+            openQuickSellModal();
+        }
+
+        function openQuickSellModal() {
+            if (!currentUser.hasPro) {
+                // Show subscription required alert
+                document.getElementById('sellAlert').style.display = 'block';
+                document.getElementById('sellForm').style.display = 'none';
+            } else {
+                // Show sell form
+                document.getElementById('sellAlert').style.display = 'none';
+                document.getElementById('sellForm').style.display = 'block';
+            }
+            document.getElementById('quickSellModal').classList.add('active');
+        }
+
+        function submitListing() {
+            closeModal('quickSellModal');
+            showToast('Your product has been listed successfully!', 'success');
+        }
+
+        // Toast
+        function showToast(message, type = '') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show ' + type;
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Search
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            if (query.length > 2) {
+                // In real app, filter products
+            }
+        });
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
